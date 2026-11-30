@@ -19,7 +19,7 @@ Kiro / kiro-cli agent ──stdio──► wayback_mcp.server (FastMCP)
 ## Components and Interfaces
 
 ```python
-# mcp/wayback_mcp/server.py
+# backend/wayback_mcp/server.py
 mcp = FastMCP("wayback-mcp")
 
 @mcp.tool()
@@ -54,8 +54,10 @@ def envelope(data: object, truncated: bool) -> dict   # {"untrusted_archived_con
 }
 ```
 
-`[VERIFY: Kiro mcp.json fields (autoApprove, disabled) and the path resolution for --project against current Kiro
-docs.]` Only the two local, read-only tools are auto-approved. Archive-fetching tools ask each time.
+Checked 2026-11-30 against https://kiro.dev/docs/mcp/configuration/: the fields `command`, `args`, `env`, `disabled`
+and `autoApprove` are valid. The `--project backend` path is NOT yet tested. The module now lives in
+`backend/wayback_mcp/`, so `uv run --project backend python -m wayback_mcp` should find it, but this has not been run.
+Only the two local, read-only tools are auto-approved. Archive-fetching tools ask each time.
 
 ### Gravedigger agent (`.kiro/agents/gravedigger.json`)
 
@@ -66,7 +68,8 @@ docs.]` Only the two local, read-only tools are auto-approved. Archive-fetching 
   3. diff the two;
   4. write the report.
 
-`[VERIFY: kiro-cli custom agent file format and field names against current Kiro CLI docs before writing the file.]`
+Checked 2026-11-30 against https://kiro.dev/docs/cli/v3/agent-config/: agent files go in `.kiro/agents/` as `.json`
+or `.md`. In CLI v3, `allowedTools` is legacy and a `permissions` block is used instead.
 
 ## Data Models
 

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "wayback-mcp": {
+      "command": "uv",
+      "args": ["run", "--project", "backend", "python", "-m", "wayback_mcp"],
+      "env": { "NECROPOLIS_DB_PATH": "data/necropolis.db" },
+      "disabled": false,
+      "autoApprove": ["normalise_url", "endpoint_history"]
+    }
+  }
+}

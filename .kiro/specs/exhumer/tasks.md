@@ -15,7 +15,7 @@
   - _Requirements: 1.1, 1.2, 1.3_
 - [ ] 2.2 Implement `cdx_captures`: query building, JSON parsing, resume keys, the cap, and malformed-row counting
   - _Requirements: 2.1, 2.2, 2.3, 2.4_
-- [ ] 2.3 Write the property test for paging
+- [x] 2.3 Write the property test for paging
   - **Property 2: Paging collects every row exactly once**
   - **Validates: Requirements 2.2, 2.3**
 
@@ -27,7 +27,7 @@
   - _Requirements: 4.3, 4.4, 4.5, 4.6_
 - [ ] 3.3 Implement snapshot fetching (`id_`, 2 MiB cap)
   - _Requirements: 4.2_
-- [ ] 3.4 Write the property tests for the same-site rule and the script limits, plus the regex performance test
+- [x] 3.4 Write the property tests for the same-site rule and the script limits, plus the regex performance test
   - **Property 5: JS mining stays on the target's site**
   - **Property 6: Script limits hold**
   - **Validates: Requirements 4.1, 4.2, 4.5**
@@ -36,7 +36,7 @@
 - [ ] 4.1 Implement pure `aggregate(rows, refs, now)`: dating, example paths, the current front end, and zombie
   candidates (including `unknown`)
   - _Requirements: 5.1, 5.2, 5.3_
-- [ ] 4.2 Write the property tests for dating
+- [x] 4.2 Write the property tests for dating
   - **Property 3: Dating is order-independent and correct**
   - **Property 4: More history never shrinks the inventory**
   - **Validates: Requirement 5.1**
@@ -47,7 +47,7 @@
 - [x] 5.2 Write the property test that the exhumer is passive (recording mock transport, generated hostile data)
   - **Property 1: Exhumer is passive**
   - **Validates: Requirement 3.4; safety rule 1**
-- [ ] 5.3 Write an integration test: a full run on the recorded demo-domain fixtures, with the expected zombie
+- [x] 5.3 Write an integration test: a full run on the recorded demo-domain fixtures, with the expected zombie
   candidates asserted
   - _Requirements: 2.1–6.3_
 

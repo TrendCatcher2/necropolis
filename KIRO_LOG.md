@@ -178,6 +178,22 @@ For each entry, say what you asked, what Kiro changed, and what a hook, test or 
 - Lesson: let ruff (or the hook) produce the findings list rather than trusting a plan's count, and check a
   sub-agent's file contents against the real file before acting on them.
 
+## 2026-11-30: exhumer properties 2 to 6 and the full-run test (Claude Code, NOT Kiro)
+- Surface: **Claude Code on Kali, not Kiro.** This must not be counted as Kiro use in the write-up.
+- Done: tasks 2.3, 3.4, 4.2, 5.3. Property tests for paging, dating (order and more-history), same-site mining and the
+  script limits (incl. a 40 MiB gzip bomb cut at 2 MiB), plus `tests/unit/test_exhumer_run.py`: a full run on the demo
+  site's v1 to v2 story finds the v1 endpoints as zombie candidates and the v2 ones as live.
+- Checked: ruff, `mypy --strict` and all **501** tests pass. Each property was shown to fail when its code was broken on
+  purpose (min to max in dating, a dropped domain check, a dropped limit, an extra row past the cap), then restored.
+- Lesson: my first script-limit test failed only because its test data reused one URL hash; the code was right.
+- **Live checkpoint (task 6), same day, Claude Code:** one run against the real Wayback Machine for the demo domain
+  (read-only, 1 request per second, throwaway cache). Status complete, 0 rejected, 2 of 2 scripts mined. Five v1 API
+  endpoints are zombie candidates (`/api/v1/users/{id}`, `status`, `orders`, `legacy-export`, `debug/trace`); the
+  three v2 endpoints and the pages are not. Matches the demo site's design. Saved: `submission/live-run-2026-11-30.json`.
+  Notes: dating is `first_capture_only` (the archive returned no counters), and `debug/trace` and the v2 endpoints were
+  only named in scripts, never archived as URLs. Fixtures from this run were not recorded.
+- Not done: recording fixtures from the real archive.
+
 <!-- Entry template
 ## YYYY-MM-DD: <spec or task>
 - Surface: IDE / CLI / Crew
@@ -186,3 +202,15 @@ For each entry, say what you asked, what Kiro changed, and what a hook, test or 
 - Caught by (hook / property test / MCP):
 - Time saved or lesson:
 -->
+
+## 2026-11-30 (later): results API and graveyard page. Claude Code, NOT Kiro
+- Built `necropolis/api` (FastAPI): `POST /api/exhume`, `GET /api/jobs/{id}`, `GET /api/jobs/{id}/events` (SSE), `POST /api/jobs/{id}/cancel`, `GET /api/demo` (recorded run, no network). Errors use `{"error": {code, message}}`.
+- Built a single-file graveyard page (`api/static/index.html`, plain JS + SVG, no build step; archive data shown via textContent only): crypts per API version, tombstones by state, timeline replay, table view, empty/partial/cancelled banners.
+- Differs from the planned React+Vite UI: cut for the deadline. 512 tests pass, ruff and mypy clean.
+
+## 2026-12-01: wayback-mcp built in Kiro (tasks 1 to 3 and the property tests)
+- **Kiro (spec-task-execution agents, "Run all required tasks"):** built `backend/wayback_mcp/` (envelope with 64 KiB / 500-row caps, `cdx_search`, `list_snapshots`, `snapshot_text`, `normalise_url`, read-only `endpoint_history`) and Properties 1 to 4 in `tests/property/test_mcp_props.py`. Query values are stripped from every returned URL.
+- **Kiro caught:** `mcp` 2.x renamed `FastMCP` to `MCPServer`, so it pinned `mcp<2`. It also set `module-name = ["necropolis", "wayback_mcp"]` so `--project backend` can find the module.
+- **Kiro slip, fixed by Kiro:** one test edit had a made-up import; it read the file and corrected it.
+- **Lint loop:** 10 ruff errors fixed by Kiro; the two S608 SQL warnings are false positives (columns from an allow-list, values bound with `?`) and carry `noqa` with the reason.
+- **Claude Code, NOT Kiro:** Kiro's permission rule denied writes under `.kiro/settings/`, so `.kiro/settings/mcp.json` was written from Claude Code. Checked by an MCP stdio client from the repo root: `uv run --project backend python -m wayback_mcp` starts and lists the five tools; `normalise_url` returns a key with no query value. Not yet checked: Kiro's own MCP panel.

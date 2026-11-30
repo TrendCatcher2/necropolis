@@ -1,0 +1,2 @@
+- 30 Nov: results API + graveyard page done (Claude Code). Next: wayback-mcp in Kiro, deploy Wed 2 Dec, submit Thu 3 Dec.
+- 30 Nov: backend/Dockerfile + render.yaml 'necropolis' service added; image builds and serves locally. Not deployed.

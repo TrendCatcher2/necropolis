@@ -18,3 +18,18 @@ services:
       # back to the value in this file.
       - key: DEMO_FRONTEND
         value: v2
+
+  # The Necropolis app itself (API + graveyard page). Passive archive search only: probes are disabled here.
+  - type: web
+    name: necropolis
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    buildFilter:
+      paths:
+        - backend/**
+    autoDeployTrigger: commit
+    envVars:
+      - key: NECROPOLIS_PROBES_DISABLED
+        value: "1"

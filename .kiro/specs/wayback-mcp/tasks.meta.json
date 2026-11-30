@@ -1,0 +1,198 @@
+{
+  "pbtResults": {
+    "1.2 Write the property test for the envelope and the caps": {
+      "status": "passed",
+      "lastRunTimestamp": 1796031724885
+    },
+    "2.3 Write the property tests: the server is passive, and no query values leave it": {
+      "status": "passed",
+      "lastRunTimestamp": 1796059782777
+    },
+    "3.2 Write the property test for read-only access": {
+      "status": "passed",
+      "lastRunTimestamp": 1796062559484
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `backend/wayback_mcp` (FastMCP, stdio, `python -m wayback_mcp`) with `envelope()` and the caps": [
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796029389798
+      },
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796029416539
+      },
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796031073333
+      }
+    ],
+    "1.2 Write the property test for the envelope and the caps": [
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796029393694
+      },
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796031077580
+      },
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796033021674
+      }
+    ],
+    "2.1 Implement `cdx_search`, `list_snapshots` and `snapshot_text` on the shared `ArchiveClient`, with query": [
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796029398572
+      },
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796033028088
+      },
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796033590404
+      }
+    ],
+    "2.2 Implement `normalise_url`": [
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796029400784
+      },
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796033593765
+      },
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796056134731
+      }
+    ],
+    "2.3 Write the property tests: the server is passive, and no query values leave it": [
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796029402274
+      },
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796056138177
+      },
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796059887660
+      }
+    ],
+    "3.1 Implement `endpoint_history` on a read-only SQLite connection": [
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796029403555
+      },
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796059891126
+      },
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796060509097
+      }
+    ],
+    "3.2 Write the property test for read-only access": [
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796029404637
+      },
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796060512632
+      },
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796062594534
+      }
+    ],
+    "4.1 Verify the current `mcp.json` format, write `.kiro/settings/mcp.json`, and confirm that Kiro lists the": [
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796029405659
+      },
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796062598845
+      }
+    ],
+    "4.2 Add a stdio smoke test": [
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796029406581
+      }
+    ],
+    "5.1 Verify the kiro-cli agent format, then write `.kiro/agents/gravedigger.json` (limited tools, sweep prompt,": [
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796029408152
+      }
+    ],
+    "5.2 Do one sweep on the demo domain and commit the report under `reports/` as an example": [
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796029408575
+      }
+    ],
+    "6. Checkpoint: all tests pass; `KIRO_LOG.md` notes how Kiro used the server while building": [
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796029409485
+      }
+    ],
+    "1. Server skeleton": [
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796033022244
+      }
+    ],
+    "2. Archive tools": [
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796059888171
+      }
+    ],
+    "3. Results tool": [
+      {
+        "executionId": "a36bd352-d530-413f-8ce0-2ddbb27ac423",
+        "chatSessionId": "sess_1ba1ff40-0bf8-48be-8425-9fc5b35c285b",
+        "timestamp": 1796062594875
+      }
+    ]
+  }
+}

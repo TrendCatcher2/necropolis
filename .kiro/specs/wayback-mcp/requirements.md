@@ -10,7 +10,7 @@ build, the Gravedigger agent uses it for a weekly passive sweep. It is **passive
 
 ## Glossary
 
-- **Server**: the `mcp/wayback_mcp` package, run over stdio.
+- **Server**: the `backend/wayback_mcp` package, run over stdio.
 - **Untrusted envelope**: the wrapper on every tool result: `{"untrusted_archived_content": true, "note": "...",
   "data": ...}`.
 - **Gravedigger**: a Kiro CLI custom agent defined in `.kiro/agents/`, which uses this server.

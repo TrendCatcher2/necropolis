@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import gzip
+import hashlib
 import json
 from datetime import UTC, datetime
 from urllib.parse import urlsplit
@@ -29,9 +30,7 @@ from tests.archive_fake import FakeTime
 
 _LOWER_ALNUM = "abcdefghijklmnopqrstuvwxyz0123456789"
 _LETTERS = "abcdefghijklmnopqrstuvwxyz"
-_labels = st.text(_LOWER_ALNUM + "-", min_size=1, max_size=12).filter(
-    lambda s: s[0] != "-" and s[-1] != "-"
-)
+_labels = st.text(_LOWER_ALNUM + "-", min_size=1, max_size=12).filter(lambda s: s[0] != "-" and s[-1] != "-")
 
 
 @st.composite
@@ -159,6 +158,7 @@ class RecordingTransport(httpx.AsyncBaseTransport):
 # Validates: Requirements 3.4; safety rule 1
 # ---------------------------------------------------------------------------
 
+
 # Feature: exhumer, Property 1: Exhumer is passive
 # Validates: Req exhumer:3.4; safety rule 1
 @given(js_body=_hostile_js_body())
@@ -204,6 +204,7 @@ async def _run_passivity_check(js_body: str) -> None:
 # Unit test: the transport guard raises ArchiveHostViolation for every non-archive host
 # ---------------------------------------------------------------------------
 
+
 @pytest.mark.parametrize(
     "url",
     [
@@ -239,9 +240,7 @@ def test_transport_guard_allows_archive_host() -> None:
 
     async def _run() -> None:
         guard = _ArchiveOnly(
-            httpx.MockTransport(
-                lambda r: sent.append(r) or httpx.Response(200, stream=httpx.ByteStream(b"ok"))
-            )
+            httpx.MockTransport(lambda r: sent.append(r) or httpx.Response(200, stream=httpx.ByteStream(b"ok")))
         )
         response = await guard.handle_async_request(
             httpx.Request("GET", f"https://{ARCHIVE_HOST}/cdx/search/cdx?url=example.com")
@@ -250,3 +249,174 @@ def test_transport_guard_allows_archive_host() -> None:
 
     asyncio.run(_run())
     assert len(sent) == 1
+
+
+# ---------------------------------------------------------------------------
+# Properties 2-6 (design.md "Correctness Properties"). Written 2026-11-30 with Claude Code, not in Kiro.
+# ---------------------------------------------------------------------------
+
+from datetime import timedelta  # noqa: E402
+
+from necropolis.exhumer.aggregate import aggregate  # noqa: E402
+from necropolis.exhumer.captures import cdx_captures  # noqa: E402
+from necropolis.exhumer.miner import mine_js  # noqa: E402
+from necropolis.exhumer.models import Capture, FrontendRef  # noqa: E402
+from necropolis.exhumer.scripts import ScriptCandidate, pick_scripts  # noqa: E402
+from necropolis.normaliser import EndpointKey, Normalised, normalise, registrable_domain  # noqa: E402
+from tests.archive_fake import FakeArchive, FakeCapture, make_client  # noqa: E402
+
+SHOP = "https://shop.example.com"
+URL_POOL = [
+    f"{SHOP}/api/v1/users/1",
+    f"{SHOP}/api/v1/users/2",
+    f"{SHOP}/api/v1/status",
+    f"{SHOP}/api/v2/orders",
+    f"{SHOP}/api/v2/session",
+    f"{SHOP}/static/app.js",
+    f"{SHOP}/static/style.css",
+]
+EPOCH = datetime(2020, 1, 1, tzinfo=UTC)
+instants = st.integers(0, 2000).map(lambda days: EPOCH + timedelta(days=days))
+
+
+def _endpoint(url: str) -> Normalised:
+    result = normalise(url, mimetype="application/json")
+    assert isinstance(result, Normalised)
+    return result
+
+
+@st.composite
+def captures_st(draw: st.DrawFn) -> Capture:
+    first = draw(instants)
+    return Capture(
+        endpoint=_endpoint(draw(st.sampled_from(URL_POOL))),
+        first_seen=first,
+        last_seen=first + timedelta(days=draw(st.integers(0, 400))),
+        count=draw(st.integers(1, 50)),
+        status=draw(st.sampled_from([200, 301, 404, None])),
+        mimetype=draw(st.sampled_from(["application/json", "text/html", None])),
+    )
+
+
+@st.composite
+def refs_st(draw: st.DrawFn) -> FrontendRef:
+    script = _endpoint(f"{SHOP}/static/app.js")
+    return FrontendRef(
+        endpoint=_endpoint(draw(st.sampled_from(URL_POOL))), script_key=script.key, seen_at=draw(instants)
+    )
+
+
+observations = st.tuples(st.lists(captures_st(), max_size=12), st.lists(refs_st(), max_size=8))
+
+
+@given(observations, st.randoms(use_true_random=False))
+def test_property_3_dating_is_order_independent_and_correct(
+    data: tuple[list[Capture], list[FrontendRef]], rnd: object
+) -> None:
+    captures, refs = data
+    shuffled_c, shuffled_r = list(captures), list(refs)
+    rnd.shuffle(shuffled_c)  # type: ignore[attr-defined]
+    rnd.shuffle(shuffled_r)  # type: ignore[attr-defined]
+    records = aggregate(captures, refs)
+    assert records == aggregate(shuffled_c, shuffled_r)
+    for record in records:
+        mine = [c for c in captures if c.endpoint.key == record.key]
+        mine_refs = [r for r in refs if r.endpoint.key == record.key]
+        assert record.first_seen == min([c.first_seen for c in mine] + [r.seen_at for r in mine_refs])
+        assert record.last_seen == max([c.last_seen for c in mine] + [r.seen_at for r in mine_refs])
+        assert record.capture_count == sum(c.count for c in mine)
+
+
+@given(observations, observations)
+def test_property_4_more_history_never_shrinks_the_inventory(
+    a: tuple[list[Capture], list[FrontendRef]], b: tuple[list[Capture], list[FrontendRef]]
+) -> None:
+    before = {record.key: record for record in aggregate(*a)}
+    after = {record.key: record for record in aggregate(a[0] + b[0], a[1] + b[1])}
+    assert before.keys() <= after.keys()
+    for key, record in before.items():
+        assert after[key].first_seen <= record.first_seen
+        assert after[key].last_seen >= record.last_seen
+
+
+OFF_SITE_HOSTS = [
+    "cdn.example.org",
+    "evil-example.com",
+    "example.com.attacker.net",
+    "other-site.net",
+    "shop.example.org",
+]
+
+
+@given(
+    st.lists(
+        st.tuples(st.sampled_from(["shop.example.com", "api.example.com", *OFF_SITE_HOSTS]), st.integers(0, 9)),
+        max_size=20,
+    )
+)
+def test_property_5_js_mining_stays_on_the_targets_site(urls: list[tuple[str, int]]) -> None:
+    target = Target(host="shop.example.com", registrable_domain="example.com")
+    text = "\n".join(f'fetch("https://{host}/api/v1/items/{n}");' for host, n in urls)
+    for endpoint in mine_js(text, "https://shop.example.com/static/app.js", target):
+        assert registrable_domain(endpoint.key.host) == target.registrable_domain
+
+
+def _candidate(key_path: str, when: datetime, *, current: bool = False) -> ScriptCandidate:
+    key = EndpointKey(host="shop.example.com", port=None, path_template=key_path, crypt="unversioned")
+    return ScriptCandidate(
+        key=key,
+        timestamp=when,
+        url=f"https://shop.example.com{key_path}",
+        url_sha256=hashlib.sha256(key_path.encode()).hexdigest(),
+        base_host="shop.example.com",
+        current=current,
+    )
+
+
+@given(
+    st.lists(st.tuples(st.integers(0, 120), instants, st.booleans()), min_size=0, max_size=300),
+    st.integers(1, 60),
+)
+def test_property_6_script_limits_hold(items: list[tuple[int, datetime, bool]], limit: int) -> None:
+    candidates = [_candidate(f"/static/s{n}.js", when, current=cur) for n, when, cur in items]
+    picked = pick_scripts(candidates, limit)
+    assert len(picked) <= limit
+    assert len({(c.key, c.timestamp) for c in picked}) == len(picked)
+    if len(picked) < limit:  # nothing was dropped for room: each script's newest and oldest are in
+        by_key: dict[EndpointKey, list[datetime]] = {}
+        for c in candidates:
+            by_key.setdefault(c.key, []).append(c.timestamp)
+        got = {(c.key, c.timestamp) for c in picked}
+        for key, times in by_key.items():
+            assert (key, max(times)) in got
+            assert (key, min(times)) in got
+
+
+def test_property_6_a_gzip_bomb_is_cut_at_two_mebibytes() -> None:
+    """The fake serves a 40 MiB body gzip-compressed (about 40 KB on the wire); the client stops at 2 MiB decoded."""
+    from necropolis.archive import SNAPSHOT_MAX_BYTES
+
+    url = f"{SHOP}/static/bomb.js"
+    archive = FakeArchive([FakeCapture(url, "20240101000000", b"a" * (40 * 1024 * 1024), "application/javascript")])
+    client = make_client(archive)
+    snapshot = asyncio.run(client.snapshot(datetime(2024, 1, 1, tzinfo=UTC), url))
+    assert len(snapshot.body) <= SNAPSHOT_MAX_BYTES == 2 * 1024 * 1024
+
+
+@settings(max_examples=40, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(st.integers(1, 40), st.integers(1, 12), st.integers(1, 60))
+def test_property_2_paging_collects_every_row_exactly_once(rows: int, page_size: int, cap: int) -> None:
+    target = Target(host="shop.example.com", registrable_domain="example.com")
+    history = [
+        FakeCapture(f"{SHOP}/api/v1/item{n:03d}", "20240101000000", b"{}", "application/json") for n in range(rows)
+    ]
+    archive = FakeArchive(history, page_size=page_size)
+    client = make_client(archive)
+
+    async def collect() -> list[str]:
+        return [row.original async for row in cdx_captures(client, target, cap=cap)]
+
+    got = asyncio.run(collect())
+    expected = [c.url for c in archive.captures][:cap]
+    assert got == expected  # each row once, in order, stopping at the cap
+    assert len(set(got)) == len(got)

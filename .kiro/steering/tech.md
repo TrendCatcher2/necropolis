@@ -33,7 +33,7 @@ Use the latest stable release of each library at project start and pin it in the
 
 ## MCP server
 
-- `mcp/wayback_mcp/`: a Python MCP server (official `mcp` SDK, FastMCP style, stdio transport).
+- `backend/wayback_mcp/`: a Python MCP server (official `mcp` SDK, FastMCP style, stdio transport).
 - It imports `necropolis.archive` and `necropolis.normaliser`, so it shares the same cache, rate limit and
   `User-Agent`. It never imports the prober, ownership or netguard.
 - Registered for Kiro in `.kiro/settings/mcp.json` once it runs.

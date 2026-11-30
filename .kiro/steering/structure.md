@@ -31,7 +31,7 @@ necropolis/                       repo root (public, MIT)
 │       ├── unit/
 │       ├── property/             Hypothesis tests, one file per spec
 │       └── fixtures/             recorded CDX + snapshots (demo domain / example.com only)
-├── mcp/wayback_mcp/              custom MCP server (imports archive + normaliser only)
+├── backend/wayback_mcp/              custom MCP server (imports archive + normaliser only)
 ├── web/                          React + Vite + TS graveyard UI
 │   └── src/{api,components,graveyard,pages,styles}/
 ├── demo-site/                    tiny FastAPI app with v1 (zombie) and v2 APIs: our own demo target
@@ -48,7 +48,7 @@ necropolis/                       repo root (public, MIT)
 - `archive` and `exhumer` may import `normaliser`. They must never import `netguard`, `ownership` or `prober`.
 - Only `ownership` and `prober` import `netguard`.
 - `api` wires modules together. Business rules live in the modules, not in routers.
-- `mcp/wayback_mcp` may import `archive`, `normaliser` and `models` only.
+- `backend/wayback_mcp` may import `archive`, `normaliser` and `models` only.
 - `web/` talks to the backend only through `web/src/api/`, a typed client generated from or matched to
   `docs/api.md`.
 
@@ -58,7 +58,7 @@ necropolis/                       repo root (public, MIT)
 |---|---|---|
 | 1 | `endpoint-normaliser` | `normaliser` |
 | 2 | `exhumer` | `archive`, `exhumer` |
-| 3 | `wayback-mcp` | `mcp/wayback_mcp` |
+| 3 | `wayback-mcp` | `backend/wayback_mcp` |
 | 4 | `raise-the-dead` | `netguard`, `ownership`, `prober`, `demo-site` |
 | 5 | `autopsy` | `autopsy` |
 | 6 | `burial-plan` | `burial` |
