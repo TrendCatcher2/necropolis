@@ -31,7 +31,7 @@ that past.
    contacts the target. Query values are removed from every URL it returns. Archived text is treated as untrusted and
    never injected as HTML.
 
-On the demo shop (Lantern Lane), a real run against the live archive finds 13 endpoints: the 3 v2 endpoints the
+On the demo shop (Lantern Lane), a real run against the live archive finds 8 API endpoints (13 archived paths in all, with the pages and assets): the 3 v2 endpoints the
 current site uses, and 5 v1 endpoints that only the old front end named (`/api/v1/users/{id}`, `status`, `orders`,
 `legacy-export`, `debug/trace`). The saved result is in `submission/live-run-2026-12-01.json`.
 

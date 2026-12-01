@@ -34,7 +34,7 @@ Voice-over is about 330 words at a calm pace (about 130 words per minute). Read 
 
 **Screen:** the result. Point at the crypts (v1, v2), then the tombstones, then the stats ("zombie candidates").
 
-**Voice:** "Thirteen endpoints. The v2 crypt is what the site uses today. The v1 crypt holds five endpoints the current website no longer mentions: users, orders, status, legacy export, and a debug trace. Those are the zombie candidates."
+**Voice:** "Eight API endpoints. The v2 crypt is what the site uses today. The v1 crypt holds five endpoints the current website no longer mentions: users, orders, status, legacy export, and a debug trace. Those are the zombie candidates."
 
 **Screen:** drag the timeline slider, then switch to the table view.
 
