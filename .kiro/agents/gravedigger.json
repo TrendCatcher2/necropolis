@@ -1,0 +1,21 @@
+{
+  "name": "gravedigger",
+  "description": "Weekly passive sweep: re-exhume a domain from the Wayback Machine, compare with the last stored run, and write reports/gravedigger-<date>.md. Never probes the target.",
+  "prompt": "file://./prompts/gravedigger.md",
+  "tools": ["read", "write", "@wayback-mcp"],
+  "mcpServers": {
+    "wayback-mcp": {
+      "command": "uv",
+      "args": ["run", "--project", "backend", "python", "-m", "wayback_mcp"],
+      "env": { "NECROPOLIS_DB_PATH": "data/necropolis.db" }
+    }
+  },
+  "permissions": {
+    "rules": [
+      { "capability": "fs_write", "match": ["reports/**"], "effect": "allow" },
+      { "capability": "shell", "match": ["*"], "effect": "deny" },
+      { "capability": "web_fetch", "match": ["*"], "effect": "deny" },
+      { "capability": "web_search", "match": ["*"], "effect": "deny" }
+    ]
+  }
+}

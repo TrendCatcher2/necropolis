@@ -221,3 +221,10 @@ For each entry, say what you asked, what Kiro changed, and what a hook, test or 
   five tool names, and calls `normalise_url` (offline) to check the query value is not returned. 521 tests, ruff and mypy pass.
 - Added the root `README.md`. It says which parts are built and which (ownership, probes, autopsy, burial plan) are specs only.
 - Still open: task 4.1 (confirm Kiro's own MCP panel lists the tools) and task 5 (gravedigger agent and example sweep).
+
+## 2026-12-01 (later still): Gravedigger agent file written. Claude Code, NOT Kiro
+- Surface: **Claude Code on Kali, not Kiro.** Task 5.1 (the file) was written outside Kiro; do not count it as Kiro use.
+- Added `.kiro/agents/gravedigger.json` and `.kiro/agents/prompts/gravedigger.md`, plus `tests/unit/test_gravedigger_agent.py` (4 tests: tools limited to `read`, `write`, `@wayback-mcp`; shell and web denied; writes allowed only under `reports/**`; same server command as `.kiro/settings/mcp.json`; prompt file exists and forbids probing). 526 tests, ruff pass.
+- Schema taken from https://kiro.dev/docs/custom-agents/configuration-reference/ (page dated 2026-11-06): `permissions.rules`, not the legacy `allowedTools`.
+- **Not verified:** that Kiro loads the file. Writes outside `reports/` are not hard-denied (the docs show no all-other-paths rule), so Kiro's default prompt applies. No auto-approve rules for the MCP tools.
+- Still open: 4.1 (Kiro's MCP panel), 5.2 (run one sweep in Kiro and commit the report under `reports/`).
