@@ -29,7 +29,7 @@
 - [-] 4.1 Verify the current `mcp.json` format, write `.kiro/settings/mcp.json`, and confirm that Kiro lists the
   five tools
   - _Requirements: 5.1_
-- [~] 4.2 Add a stdio smoke test
+- [x] 4.2 Add a stdio smoke test
   - _Requirements: 5.1_
 
 - [ ] 5. Gravedigger agent

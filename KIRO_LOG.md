@@ -214,3 +214,10 @@ For each entry, say what you asked, what Kiro changed, and what a hook, test or 
 - **Kiro slip, fixed by Kiro:** one test edit had a made-up import; it read the file and corrected it.
 - **Lint loop:** 10 ruff errors fixed by Kiro; the two S608 SQL warnings are false positives (columns from an allow-list, values bound with `?`) and carry `noqa` with the reason.
 - **Claude Code, NOT Kiro:** Kiro's permission rule denied writes under `.kiro/settings/`, so `.kiro/settings/mcp.json` was written from Claude Code. Checked by an MCP stdio client from the repo root: `uv run --project backend python -m wayback_mcp` starts and lists the five tools; `normalise_url` returns a key with no query value. Not yet checked: Kiro's own MCP panel.
+
+## 2026-12-01 (later): wayback-mcp stdio smoke test and README. Claude Code, NOT Kiro
+- Surface: **Claude Code on Kali, not Kiro.** Task 4.2 was written outside Kiro; do not count it as Kiro use.
+- Added `backend/tests/unit/test_mcp_stdio.py`: starts `python -m wayback_mcp` over stdio with the MCP client, checks the
+  five tool names, and calls `normalise_url` (offline) to check the query value is not returned. 521 tests, ruff and mypy pass.
+- Added the root `README.md`. It says which parts are built and which (ownership, probes, autopsy, burial plan) are specs only.
+- Still open: task 4.1 (confirm Kiro's own MCP panel lists the tools) and task 5 (gravedigger agent and example sweep).
