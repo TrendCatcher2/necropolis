@@ -24,6 +24,7 @@ disabled in the deployed app (`NECROPOLIS_PROBES_DISABLED=1`).
 
 ## Live demo
 
+- Demo video (2:38): https://youtu.be/OPS7aTX6Pgc
 - Graveyard page: https://necropolis-h0m8.onrender.com/ (free Render tier: the first request can take about a minute)
 - Recorded run, always works: https://necropolis-h0m8.onrender.com/#demo
 - The demo shop being searched: https://lantern-lane.onrender.com/

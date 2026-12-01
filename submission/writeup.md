@@ -7,7 +7,7 @@ Kiroween 2026, **Resurrection** category.
 - Live demo: https://necropolis-h0m8.onrender.com/ (recorded run, always works: https://necropolis-h0m8.onrender.com/#demo)
 - Demo shop searched in the video: https://lantern-lane.onrender.com/ (fictional, built for this project)
 - Code: https://github.com/TrendCatcher2/necropolis (MIT)
-- Video: **[add the link before submitting]**
+- Video: https://youtu.be/OPS7aTX6Pgc
 
 ## The problem
 
