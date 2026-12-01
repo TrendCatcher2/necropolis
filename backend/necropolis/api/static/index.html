@@ -217,7 +217,7 @@ function startWatching(id, domain) {
   show("start", false); show("result", false); show("running", true);
   $("running-target").textContent = ": " + domain;
   for (const k of ["captures", "pages", "endpoints", "scripts"]) $("p-" + k).textContent = "0";
-  $("p-phase").textContent = "starting"; $("p-message").textContent = "";
+  $("p-phase").textContent = "starting"; $("p-message").textContent = "Waiting for the archive's first answer. This can take up to a minute.";
   connect(domain);
 }
 function connect(domain) {
@@ -230,7 +230,9 @@ function connect(domain) {
     if (d.captures !== undefined) $("p-captures").textContent = d.captures;
     if (d.endpoints !== undefined) $("p-endpoints").textContent = d.endpoints;
     if (d.scripts_mined !== undefined) $("p-scripts").textContent = d.scripts_mined;
-    $("p-message").textContent = d.message || "";
+    // The first archive page can take up to a minute: say so, so a quiet start does not look frozen.
+    const firstPage = d.phase === "cdx" && !d.pages;
+    $("p-message").textContent = d.message || (firstPage ? "Waiting for the archive's first answer. This can take up to a minute." : "");
   });
   events.addEventListener("done", (m) => {
     events.close();
