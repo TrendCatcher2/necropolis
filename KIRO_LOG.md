@@ -237,3 +237,8 @@ For each entry, say what you asked, what Kiro changed, and what a hook, test or 
 - Oddities: it has no clock, so it dated the file from the last stored run (which happens to be today). Its "Gone from the archive" table lists the 4 JS-only endpoints, including the v2 ones, with a note that this is expected because the sweep does not mine JS.
 - Needed before the run: `data/necropolis.db` at the repo root. An app started from `backend/` writes `backend/data/`, which the agent's server does not read.
 - Ticked wayback-mcp 5, 5.1 and 5.2. Task 4.1 (Kiro's MCP panel listing the five tools) is **not** ticked: the agent used the server, but the panel was not checked.
+
+## 2026-12-01 (night): task 4.1 confirmed in Kiro. KIRO
+- The user checked Kiro's MCP list and saw all five `wayback-mcp` tools (`cdx_search`, `list_snapshots`, `snapshot_text`, `normalise_url`, `endpoint_history`). Reported by the user; not re-checked from Claude Code, which cannot open Kiro.
+- Ticked wayback-mcp 4 and 4.1. Only the task 6 checkpoint remains in that spec.
+- Task 6 checkpoint ticked: 526 tests pass, ruff clean, `mypy --strict` clean on the normaliser (re-run on 2026-12-01). How Kiro used the server is in the entries above: built it from the spec tasks, then ran the Gravedigger agent through it. The wayback-mcp spec is complete.

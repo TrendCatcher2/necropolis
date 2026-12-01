@@ -25,8 +25,8 @@
   - **Property 4: The database is never modified**
   - **Validates: Requirement 4.1**
 
-- [ ] 4. Register with Kiro
-- [-] 4.1 Verify the current `mcp.json` format, write `.kiro/settings/mcp.json`, and confirm that Kiro lists the
+- [x] 4. Register with Kiro
+- [x] 4.1 Verify the current `mcp.json` format, write `.kiro/settings/mcp.json`, and confirm that Kiro lists the
   five tools
   - _Requirements: 5.1_
 - [x] 4.2 Add a stdio smoke test
@@ -39,4 +39,4 @@
 - [x] 5.2 Do one sweep on the demo domain and commit the report under `reports/` as an example
   - _Requirements: 5.2_
 
-- [~] 6. Checkpoint: all tests pass; `KIRO_LOG.md` notes how Kiro used the server while building
+- [x] 6. Checkpoint: all tests pass; `KIRO_LOG.md` notes how Kiro used the server while building
