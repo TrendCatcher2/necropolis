@@ -76,8 +76,9 @@ The Kiro files are all at the repo root in `/.kiro` and are not gitignored.
   archived content" envelope with size caps. Kiro's own agents can use it to search the archive while they work.
 - **Custom agent** (`.kiro/agents/gravedigger.json`): a weekly passive sweep that reads past results, re-checks the
   archive, and writes a report under `reports/`. Its tools are limited to `wayback-mcp` and file read and write, with
-  shell and web denied. **[Keep this bullet only if the agent loaded and ran in Kiro; otherwise delete it or say it is
-  written but untested.]**
+  shell and web denied. Kiro CLI loaded it and ran a sweep of the demo domain; the example report is
+  `reports/gravedigger-2026-12-01.md`. In that run the agent said it had no shell access and wrote only under
+  `reports/`.
 
 ### Kiro and Claude Code: who did what
 
@@ -95,6 +96,7 @@ plainly, because a lot of the code was written with Claude Code, not in Kiro.
 | Other exhumer properties and the full-run test | Claude Code |
 | Results API, graveyard page, Docker and Render setup | Claude Code |
 | MCP smoke test, README, this write-up, the Gravedigger agent file | Claude Code |
+| Running the Gravedigger agent and its example report | **Kiro** (CLI) |
 
 What Kiro caught or did well: the Plan agent's gap list became the build order for the exhumer; the spec task agents
 found that `mcp` 2.x renamed `FastMCP` and pinned `mcp<2`; Kiro also found and fixed all five ruff findings when asked

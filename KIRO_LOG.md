@@ -228,3 +228,12 @@ For each entry, say what you asked, what Kiro changed, and what a hook, test or 
 - Schema taken from https://kiro.dev/docs/custom-agents/configuration-reference/ (page dated 2026-11-06): `permissions.rules`, not the legacy `allowedTools`.
 - **Not verified:** that Kiro loads the file. Writes outside `reports/` are not hard-denied (the docs show no all-other-paths rule), so Kiro's default prompt applies. No auto-approve rules for the MCP tools.
 - Still open: 4.1 (Kiro's MCP panel), 5.2 (run one sweep in Kiro and commit the report under `reports/`).
+
+## 2026-12-01 (evening): Gravedigger agent run in Kiro CLI. KIRO
+- Surface: **Kiro CLI 3.3.0** (`kiro-cli chat --agent gravedigger`, v3 engine), from the repo root. Prompt: `Sweep lantern-lane.onrender.com`.
+- `kiro-cli agent list` shows `gravedigger` as a workspace agent in v3 format. (`kiro-cli agent validate` printed nothing and also passed a deliberately broken file, so it proves little.)
+- The agent made 9 `wayback-mcp` calls (the stored previous run, a fresh CDX search, `normalise_url` for each URL), then wrote `reports/gravedigger-2026-12-01.md`. Cost: 0.91 credits, 1 m 19 s.
+- Checked outside Kiro: the dates, statuses and the 5 v1 zombie candidates match `submission/live-run-2026-12-01.json`; no query values, URLs or secrets in the report. Asked to run `ls` and `cat`, the agent said it had no shell and used file tools instead, so the shell deny works. It wrote only under `reports/`.
+- Oddities: it has no clock, so it dated the file from the last stored run (which happens to be today). Its "Gone from the archive" table lists the 4 JS-only endpoints, including the v2 ones, with a note that this is expected because the sweep does not mine JS.
+- Needed before the run: `data/necropolis.db` at the repo root. An app started from `backend/` writes `backend/data/`, which the agent's server does not read.
+- Ticked wayback-mcp 5, 5.1 and 5.2. Task 4.1 (Kiro's MCP panel listing the five tools) is **not** ticked: the agent used the server, but the panel was not checked.

@@ -32,11 +32,11 @@
 - [x] 4.2 Add a stdio smoke test
   - _Requirements: 5.1_
 
-- [ ] 5. Gravedigger agent
-- [~] 5.1 Verify the kiro-cli agent format, then write `.kiro/agents/gravedigger.json` (limited tools, sweep prompt,
+- [x] 5. Gravedigger agent
+- [x] 5.1 Verify the kiro-cli agent format, then write `.kiro/agents/gravedigger.json` (limited tools, sweep prompt,
   no active probes)
   - _Requirements: 5.2, 5.3_
-- [~] 5.2 Do one sweep on the demo domain and commit the report under `reports/` as an example
+- [x] 5.2 Do one sweep on the demo domain and commit the report under `reports/` as an example
   - _Requirements: 5.2_
 
 - [~] 6. Checkpoint: all tests pass; `KIRO_LOG.md` notes how Kiro used the server while building

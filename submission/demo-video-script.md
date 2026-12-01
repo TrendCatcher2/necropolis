@@ -52,9 +52,9 @@ Voice-over is about 330 words at a calm pace (about 130 words per minute). Read 
 
 **Voice:** "I built this with Kiro. Steering files hold the safety rules, like never contacting the target, so every task starts from them. Each feature is a spec, with requirements, design and tasks. The tests come from the specs' correctness properties, and I broke the code on purpose to check they fail. A hook runs the linter on every save. And I wrote a custom MCP server, wayback-mcp, so Kiro itself can search the archive."
 
-**Screen (only if verified in Kiro before recording):** the Gravedigger agent.
+**Screen:** the Gravedigger agent: show `reports/gravedigger-2026-12-01.md` (the Zombie candidates table), or a short clip of `kiro-cli chat --agent gravedigger`.
 
-**Voice (only if verified):** "A Gravedigger agent uses that server for a weekly sweep and writes a report. It can read and write reports, and nothing else."
+**Voice:** "A Gravedigger agent uses that server for a weekly sweep and writes a report. It can use that server and write reports, and nothing else."
 
 ### 2:30 to 2:40. Close
 
@@ -66,7 +66,7 @@ Voice-over is about 330 words at a calm pace (about 130 words per minute). Read 
 
 - Say "zombie **candidates**", never "zombies", for archive-only results. The archive cannot prove an endpoint still answers.
 - Do not say or show autopsy, burial plans, ownership proof or active checks as working. They are specs only.
-- Do not claim the Gravedigger works unless you loaded and ran it in Kiro. Cut that segment if not.
+- The Gravedigger ran in Kiro CLI and produced `reports/gravedigger-2026-12-01.md`. Say it writes a report of what changed in the archive; do not say it checks whether endpoints still answer.
 - The Kiro segment must show **Kiro**. Work done in Claude Code is in `KIRO_LOG.md`; do not present it as Kiro work.
 
 ## If something fails while recording
