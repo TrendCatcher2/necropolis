@@ -1,0 +1,355 @@
+{
+    "job_id": "fbb67219952949c395100fa85efa7418",
+    "state": "done",
+    "target": "lantern-lane.onrender.com",
+    "scope": "host",
+    "progress": {
+        "phase": "scripts",
+        "pages": 1,
+        "captures": 10,
+        "endpoints": 12,
+        "scripts_mined": 1,
+        "scripts_failed": 0,
+        "rejected": 0
+    },
+    "result": {
+        "status": "complete",
+        "failed_phase": null,
+        "endpoints": [
+            {
+                "key": {
+                    "host": "lantern-lane.onrender.com",
+                    "port": null,
+                    "path_template": "/",
+                    "crypt": "unversioned"
+                },
+                "first_seen": "2026-11-10T10:16:36Z",
+                "last_seen": "2026-11-10T10:16:36Z",
+                "last_seen_in_frontend": null,
+                "capture_count": 1,
+                "archived_statuses": [
+                    200
+                ],
+                "mimetypes": [
+                    "text/html"
+                ],
+                "sources": [
+                    "cdx"
+                ],
+                "example_path": "/",
+                "scheme": "https",
+                "kind": "page",
+                "param_names": [],
+                "zombie_candidate": false
+            },
+            {
+                "key": {
+                    "host": "lantern-lane.onrender.com",
+                    "port": null,
+                    "path_template": "/api/v1/debug/trace",
+                    "crypt": "v1"
+                },
+                "first_seen": "2026-11-10T10:16:36Z",
+                "last_seen": "2026-11-10T10:16:36Z",
+                "last_seen_in_frontend": "2026-11-10T10:16:36Z",
+                "capture_count": 0,
+                "archived_statuses": [],
+                "mimetypes": [],
+                "sources": [
+                    "js"
+                ],
+                "example_path": "/api/v1/debug/trace",
+                "scheme": "https",
+                "kind": "api",
+                "param_names": [],
+                "zombie_candidate": true
+            },
+            {
+                "key": {
+                    "host": "lantern-lane.onrender.com",
+                    "port": null,
+                    "path_template": "/api/v1/legacy-export",
+                    "crypt": "v1"
+                },
+                "first_seen": "2026-11-10T10:16:36Z",
+                "last_seen": "2026-11-10T10:16:46Z",
+                "last_seen_in_frontend": "2026-11-10T10:16:36Z",
+                "capture_count": 1,
+                "archived_statuses": [
+                    410
+                ],
+                "mimetypes": [
+                    "application/json"
+                ],
+                "sources": [
+                    "cdx",
+                    "js"
+                ],
+                "example_path": "/api/v1/legacy-export",
+                "scheme": "https",
+                "kind": "api",
+                "param_names": [],
+                "zombie_candidate": true
+            },
+            {
+                "key": {
+                    "host": "lantern-lane.onrender.com",
+                    "port": null,
+                    "path_template": "/api/v1/orders",
+                    "crypt": "v1"
+                },
+                "first_seen": "2026-11-10T10:16:36Z",
+                "last_seen": "2026-11-10T10:16:46Z",
+                "last_seen_in_frontend": "2026-11-10T10:16:36Z",
+                "capture_count": 1,
+                "archived_statuses": [
+                    401
+                ],
+                "mimetypes": [
+                    "application/json"
+                ],
+                "sources": [
+                    "cdx",
+                    "js"
+                ],
+                "example_path": "/api/v1/orders",
+                "scheme": "https",
+                "kind": "api",
+                "param_names": [],
+                "zombie_candidate": true
+            },
+            {
+                "key": {
+                    "host": "lantern-lane.onrender.com",
+                    "port": null,
+                    "path_template": "/api/v1/status",
+                    "crypt": "v1"
+                },
+                "first_seen": "2026-11-10T10:16:36Z",
+                "last_seen": "2026-11-10T10:16:36Z",
+                "last_seen_in_frontend": "2026-11-10T10:16:36Z",
+                "capture_count": 1,
+                "archived_statuses": [
+                    200
+                ],
+                "mimetypes": [
+                    "application/json"
+                ],
+                "sources": [
+                    "cdx",
+                    "js"
+                ],
+                "example_path": "/api/v1/status",
+                "scheme": "https",
+                "kind": "api",
+                "param_names": [],
+                "zombie_candidate": true
+            },
+            {
+                "key": {
+                    "host": "lantern-lane.onrender.com",
+                    "port": null,
+                    "path_template": "/api/v1/users/{id}",
+                    "crypt": "v1"
+                },
+                "first_seen": "2026-11-10T10:16:36Z",
+                "last_seen": "2026-11-10T10:20:38Z",
+                "last_seen_in_frontend": "2026-11-10T10:16:36Z",
+                "capture_count": 2,
+                "archived_statuses": [
+                    200
+                ],
+                "mimetypes": [
+                    "application/json"
+                ],
+                "sources": [
+                    "cdx",
+                    "js"
+                ],
+                "example_path": "/api/v1/users/2",
+                "scheme": "https",
+                "kind": "api",
+                "param_names": [],
+                "zombie_candidate": true
+            },
+            {
+                "key": {
+                    "host": "lantern-lane.onrender.com",
+                    "port": null,
+                    "path_template": "/api/v2/orders",
+                    "crypt": "v2"
+                },
+                "first_seen": "2026-11-15T11:44:16Z",
+                "last_seen": "2026-11-15T11:44:16Z",
+                "last_seen_in_frontend": "2026-11-15T11:44:16Z",
+                "capture_count": 0,
+                "archived_statuses": [],
+                "mimetypes": [],
+                "sources": [
+                    "js"
+                ],
+                "example_path": "/api/v2/orders",
+                "scheme": "https",
+                "kind": "api",
+                "param_names": [],
+                "zombie_candidate": false
+            },
+            {
+                "key": {
+                    "host": "lantern-lane.onrender.com",
+                    "port": null,
+                    "path_template": "/api/v2/session",
+                    "crypt": "v2"
+                },
+                "first_seen": "2026-11-15T11:44:16Z",
+                "last_seen": "2026-11-15T11:44:16Z",
+                "last_seen_in_frontend": "2026-11-15T11:44:16Z",
+                "capture_count": 0,
+                "archived_statuses": [],
+                "mimetypes": [],
+                "sources": [
+                    "js"
+                ],
+                "example_path": "/api/v2/session",
+                "scheme": "https",
+                "kind": "api",
+                "param_names": [],
+                "zombie_candidate": false
+            },
+            {
+                "key": {
+                    "host": "lantern-lane.onrender.com",
+                    "port": null,
+                    "path_template": "/api/v2/users/{id}",
+                    "crypt": "v2"
+                },
+                "first_seen": "2026-11-15T11:44:16Z",
+                "last_seen": "2026-11-15T11:44:16Z",
+                "last_seen_in_frontend": "2026-11-15T11:44:16Z",
+                "capture_count": 0,
+                "archived_statuses": [],
+                "mimetypes": [],
+                "sources": [
+                    "js"
+                ],
+                "example_path": null,
+                "scheme": "https",
+                "kind": "api",
+                "param_names": [],
+                "zombie_candidate": false
+            },
+            {
+                "key": {
+                    "host": "lantern-lane.onrender.com",
+                    "port": null,
+                    "path_template": "/favicon.ico",
+                    "crypt": "unversioned"
+                },
+                "first_seen": "2026-11-10T10:16:36Z",
+                "last_seen": "2026-11-10T10:16:36Z",
+                "last_seen_in_frontend": null,
+                "capture_count": 1,
+                "archived_statuses": [
+                    404
+                ],
+                "mimetypes": [
+                    "application/json"
+                ],
+                "sources": [
+                    "cdx"
+                ],
+                "example_path": "/favicon.ico",
+                "scheme": "https",
+                "kind": "static",
+                "param_names": [],
+                "zombie_candidate": false
+            },
+            {
+                "key": {
+                    "host": "lantern-lane.onrender.com",
+                    "port": null,
+                    "path_template": "/static/app.v1.js",
+                    "crypt": "unversioned"
+                },
+                "first_seen": "2026-11-10T10:16:36Z",
+                "last_seen": "2026-11-10T10:16:36Z",
+                "last_seen_in_frontend": null,
+                "capture_count": 1,
+                "archived_statuses": [
+                    200
+                ],
+                "mimetypes": [
+                    "text/javascript"
+                ],
+                "sources": [
+                    "cdx"
+                ],
+                "example_path": "/static/app.v1.js",
+                "scheme": "https",
+                "kind": "script",
+                "param_names": [],
+                "zombie_candidate": false
+            },
+            {
+                "key": {
+                    "host": "lantern-lane.onrender.com",
+                    "port": null,
+                    "path_template": "/static/app.v2.js",
+                    "crypt": "unversioned"
+                },
+                "first_seen": "2026-11-15T11:44:16Z",
+                "last_seen": "2026-11-15T11:44:16Z",
+                "last_seen_in_frontend": null,
+                "capture_count": 1,
+                "archived_statuses": [
+                    200
+                ],
+                "mimetypes": [
+                    "text/javascript"
+                ],
+                "sources": [
+                    "cdx"
+                ],
+                "example_path": "/static/app.v2.js",
+                "scheme": "https",
+                "kind": "script",
+                "param_names": [],
+                "zombie_candidate": false
+            },
+            {
+                "key": {
+                    "host": "lantern-lane.onrender.com",
+                    "port": null,
+                    "path_template": "/static/style.css",
+                    "crypt": "unversioned"
+                },
+                "first_seen": "2026-11-10T10:16:36Z",
+                "last_seen": "2026-11-10T10:16:36Z",
+                "last_seen_in_frontend": null,
+                "capture_count": 1,
+                "archived_statuses": [
+                    200
+                ],
+                "mimetypes": [
+                    "text/css"
+                ],
+                "sources": [
+                    "cdx"
+                ],
+                "example_path": "/static/style.css",
+                "scheme": "https",
+                "kind": "static",
+                "param_names": [],
+                "zombie_candidate": false
+            }
+        ],
+        "rejected": {},
+        "capped": false,
+        "dating": "first_capture_only",
+        "scripts": {
+            "picked": 2,
+            "mined": 2,
+            "failed": 0
+        }
+    }
+}
