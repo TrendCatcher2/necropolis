@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import sqlite3
+import time
 import uuid
 from collections import Counter
 from collections.abc import Callable
@@ -79,12 +80,22 @@ class _Run:
         self.picked = self.mined = self.failed_scripts = 0
         self.failed_phase: Phase | None = None
         self.empty = False
+        self.wait_until: float | None = None  # monotonic time the archive's backoff ends
 
     def emit(self, kind: EventType, data: dict[str, object]) -> None:
         if self.job.bus is not None:
             self.job.bus.publish(JobEvent(job_id=self.job.id, type=kind, data=data))
 
     def progress(self, **extra: object) -> None:
+        # Every heartbeat repeats the wait note until the backoff is over. The page replaces its message on each
+        # progress event, so a note sent only once would vanish after a second and the run would look frozen.
+        if self.wait_until is not None:
+            left = self.wait_until - time.monotonic()
+            if left > 0:
+                extra.setdefault("waiting_s", round(left, 1))
+                extra.setdefault("message", f"The archive asked us to wait. Retrying in {left:.0f} s.")
+            else:
+                self.wait_until = None
         self.emit(
             "progress",
             {
@@ -100,7 +111,8 @@ class _Run:
         )
 
     def on_wait(self, delay: float, status: int | None) -> None:
-        self.progress(waiting_s=delay, message=f"The archive asked us to wait. Retrying in {delay:.0f} s.")
+        self.wait_until = time.monotonic() + delay
+        self.progress()
 
     def found(self, endpoint: Normalised, seen: datetime, source: Source) -> None:
         if endpoint.key in self.keys:
