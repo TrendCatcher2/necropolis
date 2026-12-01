@@ -22,6 +22,17 @@ Built for Kiroween 2026, Resurrection category. MIT licensed.
 Nothing in this repo sends a request to a target site. The only outbound host is `web.archive.org`; active probes are
 disabled in the deployed app (`NECROPOLIS_PROBES_DISABLED=1`).
 
+## Live demo
+
+- Graveyard page: https://necropolis-h0m8.onrender.com/ (free Render tier: the first request can take about a minute)
+- Recorded run, always works: https://necropolis-h0m8.onrender.com/#demo
+- The demo shop being searched: https://lantern-lane.onrender.com/
+
+**A live search from the hosted page may end as a partial result.** The Internet Archive rate-limits shared cloud
+addresses, and the hosted server is one. When that happens the page says so and offers the recorded demo. The same
+search run from a laptop finishes in 15 to 70 seconds; a saved example is in
+[`submission/live-run-2026-12-01.json`](submission/live-run-2026-12-01.json).
+
 ## The demo
 
 `demo-site/` is **Lantern Lane**, a fictional shop. Its v1 front end was archived by the Wayback Machine. Then the

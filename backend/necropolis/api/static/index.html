@@ -200,14 +200,15 @@ $("form").addEventListener("submit", async (ev) => {
   } finally { $("go").disabled = false; }
 });
 
-$("demo").addEventListener("click", async () => {
+async function loadDemo() {
   $("err").textContent = "";
   try {
     const res = await fetch("/api/demo");
     const body = await res.json();
     showResult(body.target, body.result, true);
   } catch (e) { $("err").textContent = "Could not load the demo graveyard."; }
-});
+}
+$("demo").addEventListener("click", loadDemo);
 
 if (location.hash === "#demo") $("demo").click();   // a direct link to the demo graveyard
 
@@ -269,6 +270,13 @@ function showResult(target, result, isDemo) {
   const note = (text, warn) => banner.append(el("div", { className: "banner" + (warn ? " warn" : ""), textContent: text }));
   if (result.status === "empty") note("Nothing buried here: the archive has no captures for this domain.");
   if (result.status === "partial") note(`Partial result: the "${result.failed_phase}" step failed, so some endpoints may be missing.`, true);
+  if (result.status === "partial" && !isDemo && result.failed_phase !== "save") {
+    // The Internet Archive rate-limits shared cloud addresses, so a hosted search can fail while a local one works.
+    banner.append(el("div", { className: "banner warn" }, [
+      "The Internet Archive is limiting this server right now, so the search could not finish. Try again in a few minutes, or see a recorded run. ",
+      el("button", { type: "button", textContent: "Load the recorded demo", onclick: loadDemo }),
+    ]));
+  }
   if (result.status === "cancelled") note("Cancelled. Showing what was found before you stopped.", true);
   if (result.capped) note("The archive listing was capped; very old or rare endpoints may be missing.", true);
   if (result.dating === "first_capture_only") note("Dates come from each URL's first capture only, so \"last seen\" can be earlier than the truth.");
