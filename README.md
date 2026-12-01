@@ -48,7 +48,7 @@ Needs [uv](https://docs.astral.sh/uv/) and Python 3.12+.
 ```bash
 cd backend
 uv sync
-uv run pytest -q                                              # 521 tests, no network
+uv run pytest -q                                              # 526 tests, no network
 uv run uvicorn --factory necropolis.api:create_app --port 8000   # then open http://127.0.0.1:8000/
 ```
 
