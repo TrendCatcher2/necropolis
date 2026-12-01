@@ -189,7 +189,7 @@ For each entry, say what you asked, what Kiro changed, and what a hook, test or 
 - **Live checkpoint (task 6), same day, Claude Code:** one run against the real Wayback Machine for the demo domain
   (read-only, 1 request per second, throwaway cache). Status complete, 0 rejected, 2 of 2 scripts mined. Five v1 API
   endpoints are zombie candidates (`/api/v1/users/{id}`, `status`, `orders`, `legacy-export`, `debug/trace`); the
-  three v2 endpoints and the pages are not. Matches the demo site's design. Saved: `submission/live-run-2026-11-30.json`.
+  three v2 endpoints and the pages are not. Matches the demo site's design. The result file was not kept in the repo.
   Notes: dating is `first_capture_only` (the archive returned no counters), and `debug/trace` and the v2 endpoints were
   only named in scripts, never archived as URLs. Fixtures from this run were not recorded.
 - Not done: recording fixtures from the real archive.
